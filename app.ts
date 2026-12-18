@@ -14,11 +14,13 @@ import { DB } from './database/database-adapter';
 const database = DB();
 await database.init()
 
+// Just some test data
 const me = stripSshPii(await getPrimaryIdentity());
 const genesisUser = await ENROL_USER(me, me); // self-enrol
 const firstUser = await ENROL_USER(me, '--REDACTED--');
 console.log(`Message is authentic? ${verifyMessage(genesisUser.enrolee, genesisUser.parentKey)}`)
 console.log(`Message is authentic? ${verifyMessage(firstUser.enrolee, firstUser.parentKey)}`)
+
 await database.saveOperation(genesisUser)
 await database.saveOperation(firstUser)
 
